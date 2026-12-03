@@ -30,14 +30,9 @@
 | 배포 | Docker · GitHub Actions(OIDC) · AWS ECR · SSM · Caddy |
 
 ## 아키텍처
-```
-태블릿 앱 ── 대국 올리기(X-Store-Key) ──▶ FastAPI ──▶ PostgreSQL
-휴대폰 브라우저 ◀── React 정적 파일 · 조회 API ──┘
-  └ 패보 화면에서만 mj_engine.js(앱 Dart 엔진 → JS) 불러오기
+![아키텍처](docs/architecture.png)
 
-master push → Actions: pytest(Postgres) · 웹 빌드
-           → arm64 이미지 → ECR → SSM 배포 → Caddy 뒤 컨테이너
-```
+파란 테두리는 이 저장소(기록 사이트 · 기록 서버 · DB)가 맡는 부분입니다.
 
 ## 기술적 고민
 ### 점수 · 복기 로직을 두 벌로 만들지 않기
